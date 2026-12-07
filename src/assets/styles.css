@@ -324,3 +324,25 @@ textarea { min-height: 140px; }
 .greviews img { width: 100%; max-width: 384px; height: auto; margin: 0 auto; }
 .greviews.two { columns: 2 300px; max-width: 840px; margin: 0 auto; }
 .greviews.two + p, .greviews + p { text-align: center; }
+
+/* The Identity Shift Method page */
+.method-portrait { width: 100%; height: auto; border-radius: 16px 0; }
+.principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.principle { background: var(--cream); padding: 34px 30px; border-radius: 16px 0; }
+.principle h2 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.3; }
+.principle.grace { background: var(--brick); color: #fff; }
+.principle.grace .eyebrow { color: #fff; }
+.grace-line { font-family: var(--heading-font); font-weight: 300; font-size: 1.3rem; line-height: 1.5; margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.35); }
+.method-process { max-width: 980px; }
+.method-process > p { margin-bottom: 2.2rem; }
+.method-process ol { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; gap: 22px; }
+.method-process li { counter-increment: step; background: #fff; padding: 30px 34px 18px 104px; position: relative; border-radius: 16px 0; box-shadow: 0 6px 18px rgba(91,81,76,.06); }
+.method-process li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 30px; top: 24px; font-family: var(--heading-font); font-weight: 300; font-size: 40px; line-height: 1; color: var(--sand); }
+.method-process h3 { font-size: clamp(21px, 1.9vw, 26px); color: var(--brick); margin-bottom: .5em; }
+.method-invite { text-align: center; }
+.method-invite .inner { max-width: 760px; }
+@media (max-width: 900px) {
+  .principles { grid-template-columns: 1fr; }
+  .method-process li { padding: 74px 24px 14px; }
+  .method-process li::before { left: 24px; }
+}
