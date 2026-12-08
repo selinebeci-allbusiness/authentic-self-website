@@ -346,3 +346,20 @@ textarea { min-height: 140px; }
   .method-process li { padding: 74px 24px 14px; }
   .method-process li::before { left: 24px; }
 }
+
+/* FAQ */
+.faq-list { max-width: 860px; display: grid; gap: 14px; }
+.faq-item { background: var(--cream); border-radius: 16px 0; padding: 0 28px; }
+.faq-item summary { cursor: pointer; list-style: none; padding: 22px 36px 22px 0; position: relative; font-family: var(--heading-font); font-weight: 300; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.4; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 1.6rem; color: var(--brick); transition: transform .2s; }
+.faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq-a { padding: 0 0 16px; }
+.faq-more { margin-top: 24px; }
+/* Blog post headings, quotes and the definition quote */
+.post h2 { font-size: clamp(24px, 2.3vw, 30px); margin: 2.2rem 0 .8rem; }
+.post blockquote, blockquote.definition { margin: 2rem 0; padding: 28px 32px; background: var(--cream); border-radius: 16px 0; font-family: var(--heading-font); font-weight: 300; font-size: clamp(20px, 2vw, 24px); line-height: 1.5; color: var(--brick); }
+blockquote.definition p { font: inherit; margin: 0 0 12px; }
+blockquote.definition cite { font-family: var(--body-font); font-style: normal; font-weight: var(--body-bold, 800); font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--text); }
+.layers-section .inner { max-width: 860px; }
+.text-link { font-weight: var(--body-bold, 800); color: var(--brick); }

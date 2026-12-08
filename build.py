@@ -91,6 +91,7 @@ FOOTER = """<footer class="site-footer"><div class="footer-inner">
   </ul>
   <div class="f-legal">
     <p class="f-copy">&copy; <span id="f-year">2026</span> Authentic Self Hypnotherapy</p>
+    <a href="/faq">Hypnotherapy FAQ</a>
     <a href="/terms-and-conditions">Terms and Conditions</a>
   </div>
 </div><script>document.getElementById('f-year').textContent=new Date().getFullYear()</script></footer>"""
