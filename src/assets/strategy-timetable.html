@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Free strategy session timetable</title>
+  <base href="https://www.selinebeci.com/" target="_top">
+  <link rel="stylesheet" href="https://www.selinebeci.com/assets/styles.css">
+  <style>
+    :root {
+      --text: #5b514c;
+      --paper: #f3f0e9;
+      --mist: #ede4dd;
+      --light-marble: #d8c7bb;
+      --olive-charcoal: #884d38;
+      --dark-ceramic-purple: #884d38;
+      --heading: system-ui, sans-serif;
+      --body: system-ui, sans-serif;
+    }
+    body { background: #fff; }
+    main { padding: 4px; }
+    .sbk { min-height: 0; padding: clamp(10px, 2vw, 28px); }
+    .sbk .btn { color: #fff; }
+  </style>
+  <script src="https://www.selinebeci.com/assets/booking.js" defer
+    onerror="document.getElementById('timetable-loading').textContent = 'The timetable could not load. Please refresh to try again, or call 0466 480 926.'"></script>
+</head>
+<body>
+  <main id="strategy-widget">
+    <div class="sb-booking" data-business="selin-ebeci" data-type="strategy">
+      <p id="timetable-loading" role="status">Loading available times…</p>
+    </div>
+    <noscript><p>Please enable JavaScript or call <a href="tel:+61466480926">0466 480 926</a> to book.</p></noscript>
+  </main>
+</body>
+</html>

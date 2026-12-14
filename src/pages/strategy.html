@@ -5,8 +5,30 @@
     <div class="narrow center">
       <h1>Schedule a free strategy session</h1>
       <p>Choose a time for a free 30-minute online session with Selin.</p>
-      <p><a class="btn" href="https://www.selinebeci.com/strategy/#book">Choose a time</a></p>
-      <p>The booking calendar opens on selinebeci.com.</p>
     </div>
+    <iframe id="strategy-timetable" src="/assets/strategy-timetable.html"
+      title="Free strategy session booking calendar" width="100%" height="620"
+      style="display:block;width:100%;max-width:1100px;margin:0 auto;border:0"></iframe>
   </div>
 </section>
+<script>
+  (function () {
+    var frame = document.getElementById("strategy-timetable");
+    var observer;
+    function fitTimetable() {
+      if (observer) observer.disconnect();
+      var content = frame.contentDocument && frame.contentDocument.getElementById("strategy-widget");
+      if (!content) return;
+      function resize() {
+        frame.height = Math.ceil(content.getBoundingClientRect().height);
+      }
+      resize();
+      if (window.ResizeObserver) {
+        observer = new ResizeObserver(resize);
+        observer.observe(content);
+      }
+    }
+    frame.addEventListener("load", fitTimetable);
+    fitTimetable();
+  })();
+</script>
