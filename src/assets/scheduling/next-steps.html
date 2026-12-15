@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Your next steps | Authentic Self Hypnotherapy</title>
+<base href="https://www.authenticselfhypnotherapy.com.au/" target="_top">
+<link rel="stylesheet" href="https://www.selinebeci.com/assets/styles.css">
+<style>
+  :root {
+    --heading: system-ui, sans-serif; --body: system-ui, sans-serif;
+    --text: #5b514c; --paper: #f3f0e9; --mist: #ede4dd; --light-marble: #d8c7bb;
+    --olive-charcoal: #884d38; --dark-ceramic-purple: #884d38; --dark-purple-vein: #5b514c;
+  }
+  .btn:not(.ghost) { color: #fff; }
+</style>
+</head>
+<body>
+<main>
+<section class="section ns">
+  <div class="wrap">
+    <div class="ns-head">
+      <span class="label">Next steps</span>
+      <h1 class="ns-title">Your options going forwards</h1>
+      <p class="lead ns-hello" hidden></p>
+    </div>
+    <div class="ns-done" hidden></div>
+    <div class="ns-layout" hidden>
+      <form class="ns-form"></form>
+      <aside class="ns-panel" aria-live="polite"></aside>
+    </div>
+    <p class="ns-status" role="status"></p>
+    <p class="ns-error" hidden></p>
+  </div>
+</section>
+
+<script src="https://www.selinebeci.com/assets/booking.js"></script>
+<script src="/assets/book-sessions.js"></script>
+<script>
+(function () {
+  "use strict";
+  var API = "https://tcglzmwtmkylvhrxxosg.supabase.co/functions/v1/offers";
+  var q = new URLSearchParams(location.search), token = q.get("t") || "", pre = q.get("o") || "", paidSession = q.get("paid") || "";
+  var $ = function (s) { return document.querySelector(s); };
+  var form = $(".ns-form"), panel = $(".ns-panel"), layout = $(".ns-layout"), hello = $(".ns-hello"), done = $(".ns-done");
+  var status = $(".ns-status"), err = $(".ns-error");
+  var data = null, current = "", narrow = window.matchMedia("(max-width: 900px)");
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function fail(msg) { err.textContent = msg; err.hidden = false; layout.hidden = true; status.textContent = ""; }
+  function post(body) { return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ t: token }, body)) }).then(function (r) { return r.json(); }); }
+  function opt(slug) { return data.options.filter(function (o) { return o.slug === slug; })[0]; }
+  function paras(text, into) {
+    String(text).split(/\n\s*\n/).forEach(function (p) {
+      if (!p.trim()) return;
+      var pe = el("p"); p.split("\n").forEach(function (line, i) { if (i) pe.appendChild(document.createElement("br")); pe.appendChild(document.createTextNode(line)); });
+      into.appendChild(pe);
+    });
+  }
+
+  function showDone() {
+    layout.hidden = true; status.textContent = "";
+    var o = opt(current);
+    done.textContent = "";
+    done.appendChild(el("p", "ns-done-label", "You're booked in"));
+    done.appendChild(el("h2", null, "Thank you" + (data.first_name ? ", " + data.first_name : "") + "!"));
+    if (o) done.appendChild(el("p", "ns-done-what", o.label.replace(/^Book (the |a )?/, "") + ". " + (o.payment || "")));
+    var code = data.book_url ? (new URL(data.book_url).searchParams.get("c") || "") : "";
+    if (code && window.SbSessions) {
+      // Paid: a compact thank-you, then the timetable as high up the page as possible.
+      document.querySelector(".ns").classList.add("ns-paid");
+      document.querySelector(".ns-head").hidden = true;
+      done.appendChild(el("p", "ns-done-note", "Your payment went through. Book your sessions below, online or in person in Byron Bay. We've also emailed you a link to this timetable so you can come back any time."));
+      done.hidden = false;
+      var box = el("div", "ns-sessions");
+      done.parentNode.insertBefore(box, done.nextSibling);
+      SbSessions(box, code);
+      return;
+    }
+    if (data.book_url) {
+      done.appendChild(el("p", null, "Your payment went through. You can now book your sessions, online or in person in Byron Bay. We've also emailed you this link so you can come back any time."));
+      var a = el("a", "btn ns-book", "Book your sessions"); a.href = data.book_url;
+      done.appendChild(a);
+    } else {
+      done.appendChild(el("p", null, "Your payment went through and a receipt is on its way to your inbox. Selin will be in touch shortly to arrange your sessions."));
+    }
+    done.hidden = false;
+  }
+
+  function renderPanel() {
+    var o = current && opt(current);
+    panel.textContent = "";
+    if (!o) { panel.appendChild(el("p", "ns-panel-empty", "Choose an option to see the details.")); placePanel(); return; }
+    panel.appendChild(el("p", "ns-panel-label", "Option " + o.option_number + ": " + o.option_title));
+    panel.appendChild(el("h2", "ns-panel-title", o.label.replace(/^Book (the |a )?/, "")));
+    if (o.payment) panel.appendChild(el("p", "ns-panel-price", o.payment));
+    var d = el("div", "ns-desc");
+    if (o.description == null) d.appendChild(el("p", "ns-soon", "Description coming soon."));
+    else if (o.description) paras(o.description, d);
+    if (d.childNodes.length) panel.appendChild(d);
+    if (data.can_pay) {
+      var btn = el("button", "btn ns-pay", "Book and pay"); btn.type = "button";
+      btn.addEventListener("click", function () {
+        btn.disabled = true; btn.textContent = "Opening secure payment…"; status.textContent = "";
+        post({ action: "checkout", choice: current }).then(function (r) {
+          if (r.url) { window.top.location.assign(r.url); return; }
+          status.textContent = r.error || "Sorry, payment couldn't start. Please try again."; btn.disabled = false; btn.textContent = "Book and pay";
+        }).catch(function () { status.textContent = "Sorry, payment couldn't start. Please check your connection and try again."; btn.disabled = false; btn.textContent = "Book and pay"; });
+      });
+      panel.appendChild(btn);
+      panel.appendChild(el("p", "ns-secure", "Secure payment by Stripe."));
+    } else {
+      panel.appendChild(el("p", "ns-secure", "To book this option, reply to Selin's email or write to info@authenticselfhypnotherapy.com.au."));
+    }
+    placePanel();
+  }
+  // Beside the options on wide screens; under the chosen option on phones.
+  function placePanel() {
+    if (narrow.matches) {
+      var item = current && form.querySelector('.ns-item[data-slug="' + current + '"]');
+      if (item) item.appendChild(panel); else layout.appendChild(panel);
+    } else if (panel.parentNode !== layout) layout.appendChild(panel);
+  }
+  if (narrow.addEventListener) narrow.addEventListener("change", placePanel);
+
+  function choose(slug, save) {
+    current = slug;
+    form.querySelectorAll(".ns-item").forEach(function (it) { it.classList.toggle("on", it.getAttribute("data-slug") === slug); });
+    renderPanel();
+    if (save) post({ action: "choose", choice: slug }).then(function (d) { if (!d.ok && d.error) status.textContent = d.error; });
+  }
+
+  function build() {
+    if (data.first_name) { hello.textContent = "Hi " + data.first_name + ", choose the option that feels right for you, then book it right here."; hello.hidden = false; }
+    var groups = [], byNum = {};
+    data.options.forEach(function (o) { if (!byNum[o.option_number]) { byNum[o.option_number] = []; groups.push(o.option_number); } byNum[o.option_number].push(o); });
+    groups.forEach(function (n) {
+      var list = byNum[n], o = list[0];
+      var fs = el("fieldset", "ns-group");
+      fs.appendChild(el("legend", "ns-legend", "Option " + n + ": " + o.option_title));
+      if (o.option_subtitle) fs.appendChild(el("p", "ns-sub", o.option_subtitle));
+      list.forEach(function (x) {
+        var item = el("div", "ns-item"); item.setAttribute("data-slug", x.slug);
+        var lab = el("label", "ns-radio"), inp = document.createElement("input");
+        inp.type = "radio"; inp.name = "choice"; inp.value = x.slug; inp.checked = x.slug === current;
+        inp.addEventListener("change", function () { choose(x.slug, true); });
+        lab.appendChild(inp); lab.appendChild(el("span", null, x.label)); item.appendChild(lab);
+        fs.appendChild(item);
+      });
+      if (o.price_label) fs.appendChild(el("p", "ns-price", o.price_label));
+      form.appendChild(fs);
+    });
+    layout.hidden = false;
+    choose(current, false);
+    // Opened from an option's link in the email: bring that option into view.
+    if (pre && current === pre) {
+      var item = form.querySelector('.ns-item[data-slug="' + pre + '"]');
+      if (item) setTimeout(function () { item.scrollIntoView({ behavior: "smooth", block: narrow.matches ? "start" : "center" }); }, 150);
+    }
+  }
+
+  if (!token) { fail("This page opens from the link in your email. Please use the link Selin sent you."); return; }
+  fetch(API + "?action=offer&t=" + encodeURIComponent(token)).then(function (r) { return r.json(); }).then(function (d) {
+    if (d.error) { fail(d.error + " Please use the link in your email, or contact info@authenticselfhypnotherapy.com.au."); return; }
+    data = d;
+    var slugs = d.options.map(function (o) { return o.slug; });
+    current = slugs.indexOf(pre) >= 0 ? pre : (d.choice || "");
+    if (paidSession) {
+      status.textContent = "Confirming your payment…";
+      return post({ action: "confirm", session_id: paidSession }).then(function (r) {
+        if (r.paid || d.paid) { current = d.choice || current; if (r.book_url) data.book_url = r.book_url; showDone(); history.replaceState(null, "", location.pathname + "?t=" + token); if (window.top !== window) window.top.history.replaceState(null, "", window.top.location.pathname + "?t=" + encodeURIComponent(token)); }
+        else { build(); status.textContent = r.error || "We couldn't confirm your payment yet. If you were charged, Selin will see it and be in touch."; }
+      });
+    }
+    if (d.paid) { showDone(); return; }
+    build();
+    if (q.get("canceled")) status.textContent = "Your payment wasn't completed, so nothing was charged. You can try again whenever you're ready.";
+    if (current && current !== d.choice) post({ action: "choose", choice: current });
+  }).catch(function () { fail("Sorry, this page couldn't load. Please refresh, or contact info@authenticselfhypnotherapy.com.au."); });
+})();
+</script>
+
+</main>
+</body>
+</html>
