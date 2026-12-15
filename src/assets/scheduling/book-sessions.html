@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Book your sessions | Authentic Self Hypnotherapy</title>
+<base href="https://www.authenticselfhypnotherapy.com.au/" target="_top">
+<link rel="stylesheet" href="https://www.selinebeci.com/assets/styles.css">
+<style>
+  :root {
+    --heading: system-ui, sans-serif; --body: system-ui, sans-serif;
+    --text: #5b514c; --paper: #f3f0e9; --mist: #ede4dd; --light-marble: #d8c7bb;
+    --olive-charcoal: #884d38; --dark-ceramic-purple: #884d38; --dark-purple-vein: #5b514c;
+  }
+  .btn:not(.ghost) { color: #fff; }
+</style>
+</head>
+<body>
+<main>
+<section class="bs-page">
+  <div class="bs-shell">
+    <div class="bs-hero">
+      <div class="bs-intro">
+        <span class="label">Your package</span>
+        <h1>Book your sessions</h1>
+        <p class="bs-hello">Loading your sessions…</p>
+      </div>
+      <img class="bs-portrait" src="https://www.selinebeci.com/assets/img/selin-beach-white.jpg" alt="" width="1066" height="1600">
+    </div>
+    <div class="bs-root"></div>
+  </div>
+</section>
+<script src="https://www.selinebeci.com/assets/booking.js"></script>
+<script src="/assets/book-sessions.js"></script>
+<script>
+  SbSessions(document.querySelector(".bs-root"), new URLSearchParams(location.search).get("c") || "", { hello: document.querySelector(".bs-hello") });
+</script>
+
+</main>
+</body>
+</html>
